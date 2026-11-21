@@ -44,7 +44,11 @@ function FeedNoticias() {
       {/* 1. NOTA PRINCIPAL (DESTACADA) */}
       {notaDestacada && (
         <div className="mb-12">
-          <Link href={`/nota/${notaDestacada.id}`} className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl">
+          <Link 
+            href={`/nota/${notaDestacada.id}`} 
+            prefetch={false}
+            className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl"
+          >
             <div className="aspect-21/9 w-full overflow-hidden bg-gray-900">
                <img src={notaDestacada.imagen} alt={notaDestacada.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
@@ -70,7 +74,12 @@ function FeedNoticias() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {restoNotas.map(nota => (
-             <Link key={nota.id} href={`/nota/${nota.id}`} className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg">
+             <Link 
+               key={nota.id} 
+               href={`/nota/${nota.id}`} 
+               prefetch={false}
+               className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg"
+             >
                  <div className="aspect-video w-full overflow-hidden bg-gray-900 shrink-0">
                     <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                  </div>

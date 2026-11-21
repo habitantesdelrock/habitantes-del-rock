@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import logoHR from "../assets/Logo HR.svg";
 
 const RadioPlayer = () => {
@@ -80,7 +81,6 @@ const SearchBar = () => {
 // 1. RENOMBRAMOS EL NAVBAR ORIGINAL A "NavbarContent"
 function NavbarContent() {
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
   const categoriaActualURL = searchParams.get('categoria') || "Inicio";
 
@@ -95,7 +95,9 @@ function NavbarContent() {
   return (
     <header className="border-b border-gray-800 bg-[#16161a] sticky top-0 z-50 shadow-md">
       <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-        <div className="flex items-center gap-2 md:gap-3 cursor-pointer" onClick={() => router.push('/')}>
+        
+        {/* REFACTORIZADO A <Link> PARA SEO Y OPTIMIZADO */}
+        <Link href="/" prefetch={false} className="flex items-center gap-2 md:gap-3 cursor-pointer">
           <Image 
             src={logoHR} 
             alt="Habitantes del Rock" 
@@ -108,7 +110,7 @@ function NavbarContent() {
             <span>HABITANTES</span>
             <span className="text-red-600 sm:ml-1">DEL ROCK</span>
           </h1>
-        </div>
+        </Link>
 
         <button 
           className="lg:hidden text-white hover:text-red-500 transition-colors p-2 text-xl cursor-pointer"
@@ -135,15 +137,17 @@ function NavbarContent() {
           {categorias.map((cat) => {
             const estaActivo = (cat.nombre === "Inicio" && !searchParams.has('categoria')) || categoriaActualURL === cat.nombre;
             return (
-              <button
+              /* REFACTORIZADO A <Link> PARA SEO Y OPTIMIZADO */
+              <Link
                 key={cat.nombre}
-                onClick={() => router.push(cat.ruta)}
+                href={cat.ruta}
+                prefetch={false}
                 className={`transition-colors uppercase pt-1 pb-1 border-b-2 shrink-0 cursor-pointer ${
                   estaActivo ? 'text-red-500 border-red-500' : 'text-gray-400 hover:text-red-500 border-transparent'
                 }`}
               >
                 {cat.nombre}
-              </button>
+              </Link>
             );
           })}
         </nav>

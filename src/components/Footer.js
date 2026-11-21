@@ -31,12 +31,12 @@ function Footer() {
             Secciones
           </h4>
           <div className="grid grid-cols-2 gap-2 text-xs uppercase font-bold tracking-wider">
-            {/* Ahora usamos los parámetros de URL como en el Navbar */}
-            <Link href="/" className="hover:text-red-500 transition-colors">Inicio</Link>
-            <Link href="/?categoria=Noticias" className="hover:text-red-500 transition-colors">Noticias</Link>
-            <Link href="/?categoria=Entrevistas" className="hover:text-red-500 transition-colors">Entrevistas</Link>
-            <Link href="/?categoria=Conciertos" className="hover:text-red-500 transition-colors">Conciertos</Link>
-            <Link href="/?categoria=Reseñas" className="hover:text-red-500 transition-colors">Reseñas</Link>
+            {/* Enlaces internos optimizados para evitar peticiones masivas */}
+            <Link href="/" prefetch={false} className="hover:text-red-500 transition-colors">Inicio</Link>
+            <Link href="/?categoria=Noticias" prefetch={false} className="hover:text-red-500 transition-colors">Noticias</Link>
+            <Link href="/?categoria=Entrevistas" prefetch={false} className="hover:text-red-500 transition-colors">Entrevistas</Link>
+            <Link href="/?categoria=Conciertos" prefetch={false} className="hover:text-red-500 transition-colors">Conciertos</Link>
+            <Link href="/?categoria=Reseñas" prefetch={false} className="hover:text-red-500 transition-colors">Reseñas</Link>
           </div>
         </div>
 

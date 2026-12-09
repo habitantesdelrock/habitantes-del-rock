@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import Chat from './Chat';
 
 export default function FeedCliente({ noticias }) {
@@ -33,17 +32,16 @@ export default function FeedCliente({ noticias }) {
             prefetch={false}
             className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl"
           >
-            {/* Se añadió 'relative' para que Image funcione correctamente */}
-            <div className="aspect-21/9 w-full overflow-hidden bg-gray-900 relative">
-               {notaDestacada.imagen && (
-                 <Image 
+            {/* Usamos la etiqueta img estándar de HTML */}
+            <div className="aspect-21/9 w-full overflow-hidden bg-gray-900">
+               {notaDestacada.imagen ? (
+                 <img 
                    src={notaDestacada.imagen} 
                    alt={notaDestacada.titulo} 
-                   fill
-                   sizes="(max-width: 1200px) 100vw, 1200px"
-                   priority
-                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                  />
+               ) : (
+                 <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold uppercase tracking-widest">Sin imagen</div>
                )}
             </div>
             <div className="absolute bottom-0 left-0 p-6 md:p-10 bg-linear-to-t from-black via-black/80 to-transparent w-full">
@@ -74,16 +72,16 @@ export default function FeedCliente({ noticias }) {
                prefetch={false}
                className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg"
              >
-                 {/* Se añadió 'relative' */}
-                 <div className="aspect-video w-full overflow-hidden bg-gray-900 shrink-0 relative">
-                    {nota.imagen && (
-                      <Image 
+                 {/* Usamos la etiqueta img estándar de HTML */}
+                 <div className="aspect-video w-full overflow-hidden bg-gray-900 shrink-0">
+                    {nota.imagen ? (
+                      <img 
                         src={nota.imagen} 
                         alt={nota.titulo} 
-                        fill
-                        sizes="(max-width: 768px) 100vw, 400px"
-                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                       />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs font-bold uppercase tracking-widest">Sin imagen</div>
                     )}
                  </div>
                  <div className="p-5 flex flex-col grow">

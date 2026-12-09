@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import Chat from './Chat'; // Ahora están en la misma carpeta
+import Image from 'next/image';
+import Chat from './Chat';
 
 export default function FeedCliente({ noticias }) {
-  const [cantidadVisible, setCantidadVisible] = useState(7); // 1 destacada + 6 grid
+  const [cantidadVisible, setCantidadVisible] = useState(7); 
   const searchParams = useSearchParams();
 
   const categoriaActual = searchParams.get('categoria') || 'Inicio';
@@ -32,8 +33,18 @@ export default function FeedCliente({ noticias }) {
             prefetch={false}
             className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl"
           >
-            <div className="aspect-21/9 w-full overflow-hidden bg-gray-900">
-               <img src={notaDestacada.imagen} alt={notaDestacada.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            {/* Se añadió 'relative' para que Image funcione correctamente */}
+            <div className="aspect-21/9 w-full overflow-hidden bg-gray-900 relative">
+               {notaDestacada.imagen && (
+                 <Image 
+                   src={notaDestacada.imagen} 
+                   alt={notaDestacada.titulo} 
+                   fill
+                   sizes="(max-width: 1200px) 100vw, 1200px"
+                   priority
+                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                 />
+               )}
             </div>
             <div className="absolute bottom-0 left-0 p-6 md:p-10 bg-linear-to-t from-black via-black/80 to-transparent w-full">
                <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded shadow-lg">{notaDestacada.categoria}</span>
@@ -63,8 +74,17 @@ export default function FeedCliente({ noticias }) {
                prefetch={false}
                className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg"
              >
-                 <div className="aspect-video w-full overflow-hidden bg-gray-900 shrink-0">
-                    <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                 {/* Se añadió 'relative' */}
+                 <div className="aspect-video w-full overflow-hidden bg-gray-900 shrink-0 relative">
+                    {nota.imagen && (
+                      <Image 
+                        src={nota.imagen} 
+                        alt={nota.titulo} 
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                      />
+                    )}
                  </div>
                  <div className="p-5 flex flex-col grow">
                      <span className="text-red-600 font-black uppercase text-[10px] tracking-widest">{nota.categoria}</span>

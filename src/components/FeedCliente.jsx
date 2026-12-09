@@ -32,19 +32,20 @@ export default function FeedCliente({ noticias }) {
             prefetch={false}
             className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl"
           >
-            {/* AQUI ESTA LA MAGIA: aspect-[21/9] con corchetes y min-h para que no desaparezca */}
-            <div className="aspect-[21/9] w-full min-h-[300px] overflow-hidden bg-gray-900">
+            {/* Clases actualizadas: h-75 y md:h-112.5 */}
+            <div className="relative w-full h-75 md:h-112.5 bg-gray-900">
                {notaDestacada.imagen ? (
                  <img 
                    src={notaDestacada.imagen} 
                    alt={notaDestacada.titulo} 
-                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                  />
                ) : (
-                 <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold uppercase tracking-widest">Sin imagen</div>
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-600 font-bold uppercase tracking-widest">Sin imagen</div>
                )}
             </div>
-            <div className="absolute bottom-0 left-0 p-6 md:p-10 bg-gradient-to-t from-black via-black/80 to-transparent w-full">
+            {/* Clase actualizada: bg-linear-to-t */}
+            <div className="absolute bottom-0 left-0 p-6 md:p-10 bg-linear-to-t from-black via-black/80 to-transparent w-full">
                <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded shadow-lg">{notaDestacada.categoria}</span>
                <h2 className="text-2xl md:text-5xl text-white font-black mt-3 leading-tight mb-2">{notaDestacada.titulo}</h2>
                <p className="hidden md:block text-gray-300 text-lg line-clamp-2 max-w-4xl">
@@ -72,16 +73,16 @@ export default function FeedCliente({ noticias }) {
                prefetch={false}
                className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg"
              >
-                 {/* AQUI TAMBIEN ASEGURAMOS LA ALTURA DEL GRID */}
-                 <div className="aspect-video w-full min-h-[200px] overflow-hidden bg-gray-900 shrink-0">
+                 {/* Clase actualizada: h-55 */}
+                 <div className="relative w-full h-55 bg-gray-900 shrink-0">
                     {nota.imagen ? (
                       <img 
                         src={nota.imagen} 
                         alt={nota.titulo} 
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs font-bold uppercase tracking-widest">Sin imagen</div>
+                      <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-xs font-bold uppercase tracking-widest">Sin imagen</div>
                     )}
                  </div>
                  <div className="p-5 flex flex-col grow">

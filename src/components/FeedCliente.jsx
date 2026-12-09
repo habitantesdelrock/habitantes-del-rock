@@ -30,10 +30,10 @@ export default function FeedCliente({ noticias }) {
           <Link 
             href={`/nota/${notaDestacada.id}`} 
             prefetch={false}
-            className="group flex flex-col relative rounded-2xl border border-gray-800 shadow-2xl"
+            className="group block relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl"
           >
-            {/* Contenedor de altura fija para la destacada */}
-            <div className="w-full h-80 md:h-[450px] bg-gray-900 rounded-t-2xl overflow-hidden">
+            {/* AQUI ESTA LA MAGIA: aspect-[21/9] con corchetes y min-h para que no desaparezca */}
+            <div className="aspect-[21/9] w-full min-h-[300px] overflow-hidden bg-gray-900">
                {notaDestacada.imagen ? (
                  <img 
                    src={notaDestacada.imagen} 
@@ -44,7 +44,7 @@ export default function FeedCliente({ noticias }) {
                  <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold uppercase tracking-widest">Sin imagen</div>
                )}
             </div>
-            <div className="bg-black/90 p-6 md:p-10 rounded-b-2xl border-t border-gray-800">
+            <div className="absolute bottom-0 left-0 p-6 md:p-10 bg-gradient-to-t from-black via-black/80 to-transparent w-full">
                <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded shadow-lg">{notaDestacada.categoria}</span>
                <h2 className="text-2xl md:text-5xl text-white font-black mt-3 leading-tight mb-2">{notaDestacada.titulo}</h2>
                <p className="hidden md:block text-gray-300 text-lg line-clamp-2 max-w-4xl">
@@ -72,8 +72,8 @@ export default function FeedCliente({ noticias }) {
                prefetch={false}
                className="bg-[#16161a] p-0 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all group flex flex-col h-full shadow-lg"
              >
-                 {/* Contenedor de altura fija para el grid */}
-                 <div className="w-full h-48 bg-gray-900 overflow-hidden shrink-0">
+                 {/* AQUI TAMBIEN ASEGURAMOS LA ALTURA DEL GRID */}
+                 <div className="aspect-video w-full min-h-[200px] overflow-hidden bg-gray-900 shrink-0">
                     {nota.imagen ? (
                       <img 
                         src={nota.imagen} 

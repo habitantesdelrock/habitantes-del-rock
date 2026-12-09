@@ -2,54 +2,56 @@
 
 import React, { useState } from 'react';
 
-const ArticuloGaleria = ({ galeria }) => {
-  const [imagenActiva, setImagenActiva] = useState(null);
+function ArticuloGaleria({ galeria }) {
+  const [imagenExpandida, setImagenExpandida] = useState(null);
 
   if (!galeria || galeria.length === 0) return null;
 
   return (
-    <>
-      <section className="mt-16 pt-12 border-t border-gray-800">
-        <h3 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-8 flex items-center gap-3">
-          <span className="h-8 w-1.5 bg-red-600 rounded"></span>
-          Cobertura Fotográfica
-        </h3>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
-          {galeria.map((foto, index) => (
-            <div 
-              key={index} 
-              onClick={() => setImagenActiva(foto)}
-              className="relative overflow-hidden rounded-xl border border-gray-800 group bg-gray-900 aspect-video cursor-pointer"
-            >
-              <img 
-                src={foto} 
-                alt={`Fotografía ${index + 1}`} 
-                className="w-full h-full object-cover grayscale-20% group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500 ease-out" 
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                 <span className="bg-black/70 text-white px-3 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase backdrop-blur-sm border border-white/20">Ver</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+    <div className="mt-16 mb-8">
+      <h3 className="text-white font-black uppercase tracking-widest text-2xl mb-8 flex items-center gap-3">
+        <span className="w-1.5 h-6 bg-red-600 rounded"></span>
+        Cobertura Fotográfica
+      </h3>
+      
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        {galeria.map((url, i) => (
+          /* CSS BLINDADO: h-[200px] para forzar la altura y etiqueta <img> normal */
+          <div 
+            key={i} 
+            className="relative w-full h-[150px] md:h-[200px] bg-[#16161a] rounded-xl overflow-hidden border border-gray-800 cursor-pointer group hover:border-red-600 transition-colors"
+            onClick={() => setImagenExpandida(url)}
+          >
+            <img 
+              src={url} 
+              alt={`Fotografía ${i + 1}`} 
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+            />
+          </div>
+        ))}
+      </div>
 
-      {/* Modal Visor de Imágenes */}
-      {imagenActiva && (
-        <div className="fixed inset-0 z-100 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10" onClick={() => setImagenActiva(null)}>
-          <button className="absolute top-6 right-6 text-white bg-red-600 hover:bg-red-700 w-12 h-12 rounded-full text-2xl font-black transition-transform hover:scale-110 flex items-center justify-center cursor-pointer shadow-2xl z-50">✕</button>
+      {/* MODAL PARA VER FOTO EN GRANDE */}
+      {imagenExpandida && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
+          onClick={() => setImagenExpandida(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white hover:text-red-500 font-bold text-xl uppercase tracking-widest"
+            onClick={() => setImagenExpandida(null)}
+          >
+            Cerrar [X]
+          </button>
           <img 
-            src={imagenActiva} 
-            alt="Visor ampliado" 
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl" 
-            onClick={(e) => e.stopPropagation()} 
+            src={imagenExpandida} 
+            alt="Fotografía expandida" 
+            className="max-w-full max-h-[90vh] object-contain rounded-lg border border-gray-800" 
           />
         </div>
       )}
-    </>
+    </div>
   );
-};
+}
 
 export default ArticuloGaleria;

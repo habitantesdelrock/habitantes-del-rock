@@ -11,20 +11,17 @@ export default async function Home() {
   try {
     const querySnapshot = await getDocs(collection(db, "noticias"));
     
-    // SERIALIZACIÓN ESTRICTA: Pasamos solo texto plano para que Next.js no rompa las imágenes
-    noticias = querySnapshot.docs.map(docSnap => {
+    const docs = querySnapshot.docs.map(docSnap => {
       const data = docSnap.data();
       return {
         id: docSnap.id,
-        titulo: data.titulo || '',
-        categoria: data.categoria || 'Inicio',
-        imagen: data.imagen || '',
-        extracto: data.extracto || '',
-        descripcion: data.descripcion || '',
+        ...data,
         timestamp: data.timestamp?.toMillis ? data.timestamp.toMillis() : (data.timestamp || 0)
       };
     });
 
+    // Truco infalible: Forzamos la serialización a JSON plano para que Next.js no rompa las URLs
+    noticias = JSON.parse(JSON.stringify(docs));
     noticias.sort((a, b) => b.timestamp - a.timestamp);
     
   } catch (error) {

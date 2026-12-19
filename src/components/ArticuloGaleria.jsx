@@ -19,7 +19,7 @@ function ArticuloGaleria({ galeria }) {
           /* CSS BLINDADO: h-[200px] para forzar la altura y etiqueta <img> normal */
           <div 
             key={i} 
-            className="relative w-full h-[150px] md:h-[200px] bg-[#16161a] rounded-xl overflow-hidden border border-gray-800 cursor-pointer group hover:border-red-600 transition-colors"
+            className="relative w-full h-37.5 md:h-50 bg-[#16161a] rounded-xl overflow-hidden border border-gray-800 cursor-pointer group hover:border-red-600 transition-colors"
             onClick={() => setImagenExpandida(url)}
           >
             <img 
